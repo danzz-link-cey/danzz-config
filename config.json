@@ -34,7 +34,7 @@
     "Kontrol": true
   },
   "maintenance": {
-    "enabled": true,
+    "enabled": false,
     "title": "Bayar ",
     "message": ""
   },
