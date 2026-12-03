@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "announcement": {
+    "enabled": true,
+    "id": "2026-12-03-halo",
+    "title": "Pengumuman",
+    "message": "Halo! Config jarak jauh sudah aktif.",
+    "url": ""
+  },
+  "update": {
+    "latestVersionCode": 31,
+    "latestVersionName": "1.31",
+    "minVersionCode": 0,
+    "url": "",
+    "notes": "Tidak ada update baru."
+  },
+  "features": {
+    "Ask AI": true,
+    "Kilat": true,
+    "Halaman": true,
+    "Scan": true,
+    "Translate": true,
+    "Calculator": true,
+    "Clock": true,
+    "Notes": true,
+    "Clicker": true,
+    "Gallery": true,
+    "Draw": true,
+    "App": true,
+    "Rekam": true,
+    "Screenshot": true,
+    "Salin Teks": true,
+    "QR": true,
+    "Kontrol": true
+  }
+}
