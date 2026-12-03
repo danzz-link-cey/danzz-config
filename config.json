@@ -34,7 +34,7 @@
     "Kontrol": false
   },
   "maintenance": {
-    "enabled": true,
+    "enabled": false,
     "title": "Warning",
     "message": "Tolong bayar terlebih dahulu aplikasi yang anda pakai"
   },
