@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1514">
+<title>Danzz Admin</title>
+<style>
+:root{--bg:#0a1211;--card:#101c1a;--card2:#16262400;--fl:#162623;--ac:#7fd6cf;--tx:#e9f3f2;--mu:#7f9a97;--rd:#ff7a7a;--e:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 -apple-system,system-ui,"Segoe UI",sans-serif;padding-bottom:88px;-webkit-font-smoothing:antialiased}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:14px 18px;background:rgba(10,18,17,.8);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+header h1{font-size:16px;font-weight:600;margin:0;flex:1;letter-spacing:.2px}header h1 b{color:var(--ac);font-weight:600}
+#dot{font-size:12px;color:var(--mu);transition:color .3s}#dot.d{color:#ffd37a}
+button{font-family:inherit;cursor:pointer;transition:transform .2s var(--e),background .2s,opacity .2s}
+button:active{transform:scale(.96)}
+.bt{background:var(--ac);color:#042120;border:0;border-radius:12px;padding:9px 18px;font-weight:600;font-size:14px}
+.bt.g{background:var(--fl);color:var(--tx);font-weight:500}.bt.s{padding:7px 12px;font-size:13px;border-radius:10px}
+main{max-width:600px;margin:auto;padding:6px 16px}
+section{display:none}section.on{display:block;animation:in .45s var(--e)}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.c{background:var(--card);border-radius:20px;padding:18px;margin-bottom:14px}
+.c h2{margin:0 0 12px;font-size:12px;font-weight:600;color:var(--mu);letter-spacing:1.2px;text-transform:uppercase}
+label.f{display:block;font-size:12px;color:var(--mu);margin:14px 0 6px}
+.hint{font-size:12px;color:var(--mu);margin:6px 0 0;line-height:1.5}
+input[type=text],input[type=number],textarea{width:100%;padding:12px 14px;border-radius:12px;border:0;background:var(--fl);color:var(--tx);font:inherit;transition:box-shadow .25s var(--e)}
+input:focus,textarea:focus{outline:0;box-shadow:0 0 0 2px var(--ac)}
+textarea{min-height:80px;resize:vertical}
+.row{display:flex;align-items:center;gap:10px;padding:6px 0}.row>span{flex:1}
+.sw{position:relative;width:48px;height:28px;flex:none}.sw input{opacity:0;position:absolute;inset:0;margin:0;width:100%;height:100%;z-index:1;cursor:pointer}
+.sw i{position:absolute;inset:0;background:#25383a;border-radius:20px;transition:background .3s var(--e)}
+.sw i:after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.35);transition:transform .35s var(--e)}
+.sw input:checked+i{background:var(--ac)}.sw input:checked+i:after{transform:translateX(20px)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{display:flex;align-items:center;justify-content:space-between;background:var(--fl);border-radius:14px;padding:11px 14px;font-size:14px}
+.hero{display:flex;align-items:center;gap:12px;background:var(--fl);border-radius:16px;padding:16px;transition:background .4s var(--e)}
+.hero.on{background:#2c1a1b}
+.hero b{display:block;font-weight:600}.hero small{color:var(--mu)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.pv{background:#f6f7f7;color:#1c2322;border-radius:18px;padding:18px;transition:all .3s var(--e)}
+.pv h3{margin:0 0 6px;font-size:16px;font-weight:600}.pv p{margin:0 0 14px;font-size:14px;white-space:pre-wrap;color:#44504e}
+.pv .b{display:inline-block;padding:8px 18px;border-radius:12px;font-weight:600;font-size:13px}
+.ord{display:flex;align-items:center;gap:6px;background:var(--fl);border-radius:14px;padding:6px 8px 6px 14px;margin-bottom:8px}
+.ord b{flex:1;font-weight:500;font-size:14px}.ord input{width:92px;padding:8px 10px;background:var(--bg);font-size:13px}
+.ord button{background:var(--bg);color:var(--tx);border:0;border-radius:10px;width:34px;height:34px;font-size:14px}
+.col{display:flex;align-items:center;gap:10px;margin:8px 0}.col span{flex:1}.col input[type=color]{width:52px;height:36px;border:0;background:none;padding:0;border-radius:10px}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));display:flex;gap:2px;padding:5px;background:rgba(22,38,35,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:22px;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+nav button{background:none;border:0;color:var(--mu);font-weight:500;font-size:13px;padding:10px 14px;border-radius:17px}
+nav button.on{color:#042120;background:var(--ac);font-weight:600}
+#toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,12px);background:#1d302d;padding:11px 18px;border-radius:14px;font-size:14px;opacity:0;pointer-events:none;transition:all .4s var(--e);max-width:90%;z-index:9;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+</style></head><body>
+<header><h1><b>Danzz</b> Admin</h1><span id="dot">…</span><button class="bt" onclick="save()">Simpan</button></header>
+<main>
+<section id="t0" class="on">
+ <div class="c"><div class="hero" id="lock"><div style="flex:1"><b id="lk1">Aplikasi normal</b><small id="lk2">Geser untuk mengunci semua pengguna</small></div>
+ <label class="sw"><input type="checkbox" data-k="maintenance.enabled"><i></i></label></div>
+ <label class="f">Judul</label><input type="text" data-k="maintenance.title">
+ <label class="f">Pesan</label><textarea data-k="maintenance.message"></textarea>
+ <div class="chips"><button class="bt g s" onclick="pre('pay')">Pesan bayar</button><button class="bt g s" onclick="pre('mnt')">Pesan perawatan</button></div></div>
+ <div class="c"><h2>Pratinjau</h2><div class="pv" id="pv"></div></div>
+ <div class="c"><h2>Pengumuman</h2>
+ <div class="row"><span>Aktif</span><label class="sw"><input type="checkbox" data-k="announcement.enabled"><i></i></label></div>
+ <label class="f">Kode pengumuman (ID)</label><div style="display:flex;gap:8px"><input type="text" data-k="announcement.id"><button class="bt g s" onclick="newId()">Tampilkan lagi</button></div><p class="hint">Aplikasi mengingat kode ini. Pengumuman hanya muncul sekali per kode. Mau muncul lagi ke semua orang, tekan "Tampilkan lagi" (kode baru), lalu Simpan.</p>
+ <label class="f">Judul</label><input type="text" data-k="announcement.title">
+ <label class="f">Pesan</label><textarea data-k="announcement.message"></textarea>
+ <label class="f">Link (opsional)</label><input type="text" data-k="announcement.url"></div>
+</section>
+<section id="t1">
+ <div class="c"><h2>Versi terbaru</h2>
+ <label class="f">Kode versi (latestVersionCode)</label><div style="display:flex;gap:6px"><input type="number" data-k="update.latestVersionCode"><button class="bt g s" onclick="bump()">+1</button></div>
+ <label class="f">Nama versi</label><input type="text" data-k="update.latestVersionName" placeholder="1.34">
+ <label class="f">Versi minimum (di bawahnya wajib update)</label><input type="number" data-k="update.minVersionCode">
+ <label class="f">Catatan update</label><textarea data-k="update.notes"></textarea></div>
+ <div class="c"><h2>Link unduh</h2>
+ <label class="f">Link langsung ke file .apk</label><input type="text" data-k="update.url">
+ <label class="f">Bantu buat link dari GitHub Releases</label>
+ <div style="display:flex;gap:6px"><input type="text" id="tag" placeholder="tag: v1.34"><input type="text" id="fn" placeholder="app-debug.apk"></div>
+ <button class="bt g s" style="margin-top:8px" onclick="mk()">Buat link</button></div>
+</section>
+<section id="t2">
+ <div class="c"><h2>Fitur aktif</h2><div class="grid" id="feat"></div>
+ <div class="chips"><button class="bt g s" onclick="allF(true)">Aktifkan semua</button><button class="bt g s" onclick="allF(false)">Matikan semua</button></div></div>
+ <div class="c"><h2>Urutan &amp; label</h2><div id="ord"></div></div>
+ <div class="c"><h2>Batas</h2><label class="f">Maks halaman (0 = ikut pengguna)</label><input type="number" data-k="limits.maxPages"></div>
+</section>
+<section id="t3">
+ <div class="c"><h2>Warna</h2><div id="thm"></div>
+ <div class="pv" id="tp" style="background:#0f1a19;color:#fff"></div>
+ <button class="bt g s" style="margin-top:8px" onclick="C.theme={};drawThm();ref()">Pakai warna bawaan</button></div>
+ <div class="c"><h2>Teks beranda</h2><label class="f">Saat asisten aktif</label><input type="text" data-k="texts.homeOn" placeholder="Asisten aktif">
+ <label class="f">Saat dimatikan</label><input type="text" data-k="texts.homeOff" placeholder="Asisten dimatikan"></div>
+ <div class="c"><h2>Animasi</h2><div class="row"><span>Animasi aktif</span><label class="sw"><input type="checkbox" data-k="animation.enabled" data-d="1"><i></i></label></div>
+ <label class="f">Kecepatan (0.25 – 4)</label><input type="number" step="0.25" data-k="animation.speed"></div>
+</section>
+<section id="t4">
+ <div class="c"><h2>Token GitHub</h2><input type="text" id="tok" placeholder="github_pat_...">
+ <p style="font-size:12px;color:var(--mu);margin:8px 0 0">Fine-grained, hanya repo danzz-config, izin Contents: write. Tersimpan di HP ini saja.</p></div>
+ <div class="c"><h2>JSON</h2><textarea id="js" style="min-height:220px;font:12px monospace"></textarea>
+ <div class="chips"><button class="bt g s" onclick="applyJ()">Terapkan JSON</button><button class="bt g s" onclick="copyJ()">Salin</button><button class="bt g s" onclick="load()">Muat ulang dari GitHub</button></div></div>
+</section>
+</main>
+<nav id="nv"></nav><div id="toast"></div>
+<script>
+const REPO='danzz-link-cey/danzz-config',RAW='https://raw.githubusercontent.com/'+REPO+'/main/config.json';
+const T=["Ask AI","Kilat","Halaman","Scan","Translate","Calculator","Clock","Notes","Clicker","Gallery","Draw","App","Rekam","Screenshot","Salin Teks","QR","Kontrol"];
+const TH=[["accent","Aksen","#7fd6cf"],["accentLight","Aksen terang","#a5e8e2"],["accentTint","Latar ikon","#12302e"],["onAccent","Teks di aksen","#042120"]];
+const NAV=[["","Utama"],["","Update"],["","Panel"],["","Tema"],["","Lanjut"]];
+const PRE={pay:["Warning","Tolong bayar terlebih dahulu aplikasi yang anda pakai"],mnt:["Sedang perawatan","Aplikasi sedang dalam perawatan. Coba lagi nanti."]};
+const $=i=>document.getElementById(i);let C={},saved='';
+const g=p=>p.split('.').reduce((o,k)=>o&&o[k],C);
+function s(p,v){const a=p.split('.');let o=C;a.slice(0,-1).forEach(k=>o=o[k]=o[k]||{});o[a[a.length-1]]=v}
+function norm(c){const d={schema:1,maintenance:{enabled:false,title:'',message:''},announcement:{enabled:false,id:'',title:'Pengumuman',message:'',url:''},update:{latestVersionCode:0,latestVersionName:'',minVersionCode:0,url:'',notes:''},features:{},panel:{toolOrder:[],labels:{}},theme:{},texts:{homeOn:'',homeOff:''},animation:{enabled:true,speed:1},limits:{maxPages:0}};
+ for(const k in d){if(typeof d[k]==='object')c[k]=Object.assign(d[k],c[k]||{});else if(c[k]===undefined)c[k]=d[k]}
+ c.panel.labels=c.panel.labels||{};const o=(c.panel.toolOrder||[]).filter(t=>T.includes(t));c.panel.toolOrder=[...o,...T.filter(t=>!o.includes(t))];
+ T.forEach(t=>{if(c.features[t]===undefined)c.features[t]=true});return c}
+function toast(m){const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(e.t);e.t=setTimeout(()=>e.classList.remove('on'),2600)}
+function bind(){document.querySelectorAll('[data-k]').forEach(e=>{const v=g(e.dataset.k);if(e.type==='checkbox')e.checked=v===undefined?!!e.dataset.d:!!v;else e.value=v===undefined||v===null?'':v})}
+document.addEventListener('input',e=>{const t=e.target,k=t.dataset.k;if(!k)return;s(k,t.type==='checkbox'?t.checked:t.type==='number'?(t.value===''?0:+t.value):t.value);ref()});
+function ref(){
+ const m=C.maintenance.enabled;$('lock').classList.toggle('on',m);
+ $('lk1').textContent=m?'Aplikasi terkunci':'Aplikasi normal';$('lk2').textContent=m?'Semua pengguna melihat pesan di bawah':'Geser untuk mengunci semua pengguna';
+ const a=C.announcement,u=m?C.maintenance:a;const ac=C.theme.accent||TH[0][2],oa=C.theme.onAccent||TH[3][2];
+ $('pv').innerHTML='<h3></h3><p></p><span class="b" style="background:'+ac+';color:'+oa+'">'+(m?'(tanpa tombol)':'Tutup')+'</span>';
+ $('pv').children[0].textContent=u.title||'(judul kosong)';$('pv').children[1].textContent=u.message||'(pesan kosong)';
+ const tp=$('tp');if(tp){const c=k=>C.theme[k]||TH.find(x=>x[0]===k)[2];tp.innerHTML='<div style="display:flex;gap:10px;align-items:center"><span style="width:38px;height:38px;border-radius:10px;background:'+c('accentTint')+';display:grid;place-items:center;color:'+c('accent')+'">★</span><b style="color:'+c('accentLight')+'">Asisten aktif</b><span class="b" style="background:'+c('accent')+';color:'+c('onAccent')+';margin-left:auto">Tombol</span></div>'}
+ const d=JSON.stringify(C)!==saved;$('dot').textContent=d?'● belum disimpan':'✓ tersimpan';$('dot').className=d?'d':'';
+ if(document.activeElement!==$('js'))$('js').value=JSON.stringify(C,null,2);
+}
+function drawFeat(){$('feat').innerHTML='';T.forEach(t=>{const l=document.createElement('label');l.className='tile';l.innerHTML='<span></span><span class="sw"><input type="checkbox" data-k="features.'+t+'" data-d="1"><i></i></span>';l.firstChild.textContent=t;$('feat').appendChild(l)})}
+function allF(v){T.forEach(t=>C.features[t]=v);bind();ref()}
+function drawOrd(){const b=$('ord');b.innerHTML='';C.panel.toolOrder.forEach((t,i)=>{const d=document.createElement('div');d.className='ord';d.innerHTML='<b></b><input type="text" placeholder="label"><button>↑</button><button>↓</button>';d.children[0].textContent=t;
+ const [,inp,u,dn]=d.children;inp.value=C.panel.labels[t]||'';inp.oninput=()=>{if(inp.value.trim())C.panel.labels[t]=inp.value;else delete C.panel.labels[t];ref()};
+ const mv=j=>{const o=C.panel.toolOrder;if(j<0||j>=o.length)return;[o[i],o[j]]=[o[j],o[i]];drawOrd();ref()};u.onclick=()=>mv(i-1);dn.onclick=()=>mv(i+1);b.appendChild(d)})}
+function drawThm(){const b=$('thm');b.innerHTML='';TH.forEach(([k,n,df])=>{const d=document.createElement('div');d.className='col';d.innerHTML='<span>'+n+'</span><input type="color">';const i=d.querySelector('input');i.value=C.theme[k]||df;i.oninput=()=>{C.theme[k]=i.value;ref()};b.appendChild(d)});ref()}
+function pre(k){C.maintenance.title=PRE[k][0];C.maintenance.message=PRE[k][1];bind();ref()}
+function newId(){C.announcement.id=new Date().toISOString().slice(0,16).replace(/[-:T]/g,'');bind();ref()}
+function bump(){C.update.latestVersionCode=(+C.update.latestVersionCode||0)+1;bind();ref()}
+function mk(){const t=$('tag').value.trim(),f=$('fn').value.trim()||'app-debug.apk';if(!t)return toast('Isi tag dulu');C.update.url='https://github.com/'+REPO+'/releases/download/'+t+'/'+f;bind();ref();toast('Link dibuat')}
+function copyJ(){navigator.clipboard.writeText(JSON.stringify(C,null,2)).then(()=>toast('JSON disalin'))}
+function applyJ(){try{C=norm(JSON.parse($('js').value));all();toast('JSON diterapkan')}catch(e){toast('JSON salah: '+e.message)}}
+function all(){bind();drawFeat();bind();drawOrd();drawThm()}
+function tab(n){document.querySelectorAll('section').forEach((x,i)=>x.classList.toggle('on',i===n));[...$('nv').children].forEach((x,i)=>x.classList.toggle('on',i===n));scrollTo(0,0)}
+NAV.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n[1];b.onclick=()=>tab(i);$('nv').appendChild(b)});
+async function load(){try{const r=await fetch(RAW+'?t='+Date.now());C=norm(await r.json());saved=JSON.stringify(C);all();toast('Config dimuat')}catch(e){toast('Gagal memuat: '+e.message)}}
+const b64=x=>btoa(String.fromCharCode(...new TextEncoder().encode(x)));
+async function save(){
+ const tok=$('tok').value.trim();if(!tok){tab(4);return toast('Isi token dulu (tab Lanjut)')}
+ localStorage.setItem('danzz_tok',tok);toast('Menyimpan…');
+ const H={Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'},u='https://api.github.com/repos/'+REPO+'/contents/config.json';
+ try{const r=await fetch(u,{headers:H});if(!r.ok)throw new Error('baca '+r.status);const sha=(await r.json()).sha,txt=JSON.stringify(C,null,2)+'\n';
+  const p=await fetch(u,{method:'PUT',headers:H,body:JSON.stringify({message:'update config via admin',content:b64(txt),sha})});
+  if(!p.ok)throw new Error('tulis '+p.status);saved=JSON.stringify(C);ref();toast('Tersimpan ✓ Aplikasi membaca ≤5 menit')}
+ catch(e){toast('Gagal: '+e.message)}
+}
+$('tok').value=localStorage.getItem('danzz_tok')||'';
+C=norm({});saved=JSON.stringify(C);all();load();
+</script></body></html>
