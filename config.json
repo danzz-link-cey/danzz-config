@@ -35,8 +35,8 @@
   },
   "maintenance": {
     "enabled": true,
-    "title": "Bayar ",
-    "message": ""
+    "title": "Warning",
+    "message": "Tolong bayar terlebih dahulu aplikasi yang anda pakai"
   },
   "panel": {
     "toolOrder": [
