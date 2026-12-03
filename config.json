@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "announcement": {
-    "enabled": true,
+    "enabled": false,
     "id": "2026-12-03-halo",
     "title": "Pengumuman",
     "message": "Halo! Config jarak jauh sudah aktif.",
